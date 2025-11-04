@@ -8,29 +8,34 @@ var shopData = {
   productCategories: ["Beer", "Wine", "Soft Drinks", "Hot Drinks"],
   shopLocation: [
     {
-      name: "Lewisham Branch",
+      name: "Lewisham",
       manager: "Cool Guy",
       address: "Lewisham Park Road",
     },
     {
-      name: "Eltham Branch",
+      name: "Eltham",
       manager: "Drink Master",
       address: "Eltham Willow Street",
+    },
+    {
+      name: "Central",
+      manager: "Sensei Beverage",
+      address: "Main Road Alley",
     },
   ],
 };
 
 // Handle the main routes
 router.get("/", function (req, res) {
-  res.render("index.ejs", shopData);
+  res.render("pages/index.ejs", shopData);
 });
 
 router.get("/about", (req, res) => {
-  res.render("about.ejs", shopData);
+  res.render("pages/about.ejs", shopData);
 });
 
 router.get("/search", (req, res) => {
-  res.render("search.ejs", shopData);
+  res.render("pages/search.ejs", shopData);
 });
 
 router.get("/search_result", function (req, res) {
@@ -41,9 +46,10 @@ router.get("/search_result", function (req, res) {
 });
 
 router.get("/register", (req, res) => {
-  res.render("register.ejs", shopData);
+  res.render("pages/register.ejs", shopData);
 });
 
+//post route to handle registration submission
 router.post("/registered", (req, res) => {
   res.send(
     " Hello " +
@@ -56,24 +62,19 @@ router.post("/registered", (req, res) => {
 });
 
 router.get("/survey", (req, res) => {
-  res.render("survey.ejs", shopData);
+  res.render("pages/survey.ejs", shopData);
 });
 
+//post route to handle survey submission
 router.post("/submit_survey", (req, res) => {
-  res.send(
-    " Thank you " +
-      req.body.first +
-      " " +
-      req.body.last +
-      " for filling out the survey!" +
-      " survey responses recorded:" +
-      " Age=" +
-      req.body.age +
-      " Drink=" +
-      req.body.drink +
-      " Student=" +
-      req.body.student
-  );
+  res.render("pages/submit_survey.ejs", {
+    ...shopData,
+    first: req.body.first,
+    last: req.body.last,
+    age: req.body.age,
+    drink: req.body.drink,
+    student: req.body.student ? "Yes" : "No",
+  });
 });
 
 // Export the router object so index.js can access it

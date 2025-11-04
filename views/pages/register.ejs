@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%- include("../partials/header") %>
+  </head>
+  <body>
+    <%- include("../partials/navbar") %>
+    <div class="content">
+      <h2>Register here</h2>
+      <form method="POST" action="/registered">
+        <label for="first">First Name:</label>
+        <input id="first" type="text" name="first" required />
+
+        <label for="last">Last Name:</label>
+        <input id="last" type="text" name="last" required />
+
+        <label for="email">Email:</label>
+        <input id="email" type="email" name="email" required />
+
+        <input class="button" type="submit" value="OK" />
+      </form>
+    </div>
+  </body>
+</html>

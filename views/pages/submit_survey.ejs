@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%- include("../partials/header") %>
+  </head>
+  <body>
+    <%- include("../partials/navbar") %>
+    <div class="content">
+      <h2>Thank you <%= first %> <%= last %> for filling out the survey!</h2>
+      <h3>Survey responses recorded:</h3>
+      <ul>
+        <li><p>Age: <%= age %></p></li>
+        <li><p>Drink: <%= drink %></p></li>
+        <li><p>Student: <%= student %></p></li>
+      </ul>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%- include("../partials/header") %>
+  </head>
+  <body>
+    <%- include("../partials/navbar") %>
+    <div class="content">
+      <h2>Search for all sorts of drinks</h2>
+      <form action="/search_result" method="GET">
+        <label for="search_name">Name:</label>
+        <input id="search_name" type="text" name="search_text" />
+
+        <label for="search_category">Category:</label>
+        <input id="search_category" type="text" name="category" />
+
+        <input class="button" type="submit" value="OK" />
+      </form>
+    </div>
+  </body>
+</html>

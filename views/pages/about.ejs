@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%- include("../partials/header") %>
+  </head>
+  <body>
+    <%- include("../partials/navbar") %>
+    <div class="content">
+      <h2>We sell all sorts of drinks at many different locations!</h2>
+      <ul>
+        <% for(let i = 0; i < shopLocation.length; i++) { %>
+        <li>
+          <h3><%= shopLocation[i].name %></h3>
+          <p>Manager: <%= shopLocation[i].manager %></p>
+          <p>Address: <%= shopLocation[i].address %></p>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </body>
+</html>

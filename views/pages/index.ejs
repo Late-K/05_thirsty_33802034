@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%- include("../partials/header") %>
+  </head>
+  <body>
+    <%- include("../partials/navbar") %>
+    <div class="content">
+      <h2>Here are some things that we sell:</h2>
+      <ul>
+        <% for(let i = 0; i < productCategories.length; i++) { %>
+        <li><p><%= productCategories[i] %></p></li>
+        <% } %>
+      </ul>
+    </div>
+  </body>
+</html>
